@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Snipping Tool Extension",
+  "version": "1.0",
+  "description": "A Chrome extension for snipping.",
+  "permissions": [
+    "storage",
+    "activeTab",
+    "scripting"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "commands": {
+    "snipping-mode": {
+      "suggested_key": {
+        "default": "Ctrl+Shift+H",
+        "mac": "MacCtrl+Shift+H"
+      },
+      "description": "Trigger Snipping Mode"
+    }
+  }
+}
